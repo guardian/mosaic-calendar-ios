@@ -25,14 +25,14 @@ extension CalendarMonthGridView {
         }
     }
 
-    /// `true` when the selected date falls on this column's weekday.
+    /// `true` when today falls on this column's weekday. Independent of the
+    /// selected date.
     private func isSelectedWeekday(columnIndex: Int) -> Bool {
-        guard let selectedDate else { return false }
         let calendar: Calendar = .current
-        let selectedWeekday = calendar.component(.weekday, from: selectedDate)
+        let todayWeekday = calendar.component(.weekday, from: .now)
         // Columns start at the calendar's first weekday, so shift accordingly.
         let columnWeekday = ((calendar.firstWeekday - 1 + columnIndex) % 7) + 1
-        return selectedWeekday == columnWeekday
+        return todayWeekday == columnWeekday
     }
 
     /// Localized short weekday symbols reordered to match the calendar's first weekday.
